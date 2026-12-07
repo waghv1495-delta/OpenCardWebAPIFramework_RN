@@ -37,7 +37,7 @@ export class LoginPage extends BasePage{
         return await this.forgottenPasswordLink.isVisible();
     }
     async doLogin(username:string,password:string):Promise<void>{
-        console.log(`use creds:${username} - ${password}`);
+        console.log(`app user creds:${username} - ${password}`);
         await this.emailId.fill(username);
         await this.password.fill(password);
         await this.loginbtn.click();
