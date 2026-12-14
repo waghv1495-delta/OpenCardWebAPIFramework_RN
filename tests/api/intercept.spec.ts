@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // web app --> intercept the network call and log them 
 // **/*  --> wildcard pattern for URLs
 
-test('intercept and log requests', async ({ page }) => {
+test('@smoke intercept and log requests', async ({ page }) => {
     await page.route('**/*', async (route) => {
         console.log(route.request().method(), route.request().url());
         await route.continue(); // url1 --capture ,url2 --capture and so on

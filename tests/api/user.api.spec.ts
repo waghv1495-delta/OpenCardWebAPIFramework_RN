@@ -12,14 +12,14 @@ let userID :number;
 test.describe.serial('running E2E go rest crud apis test',()=>{
 // GET Test:
 
-test ('GET API - get all users',async ({apiHelper})=>{
+test ('@smoke @regression GET API - get all users',async ({apiHelper})=>{
 let response = await apiHelper.get('/public/v2/users',AUTH_HEADER)
 expect(response.status).toBe(200);
 expect(response.body.length).toBeGreaterThan(0);
 })
 
 // POST Test:
-test ('POST API - create a users',async ({apiHelper})=>{
+test ('@regression POST API - create a users',async ({apiHelper})=>{
    let userData=    {
         name: 'Dhruv Sharma',
         email: `dhruv_sharma_${Date.now()}@ravii.com`,
@@ -35,7 +35,7 @@ console.log(userID);
 })
 
 // PUT Test:
-test ('PUT API - update a users',async ({apiHelper})=>{
+test ('@regression PUT API - update a users',async ({apiHelper})=>{
    let userData= {
         name: "Dhruv Sharma",
       //  email: "dhruv_sharma_2@ravii.com",
@@ -49,7 +49,7 @@ expect(response.body.name).toBe(userData.name);
 
 
 // Delete Test:
-test ('DELETE API - delete a users',async ({apiHelper})=>{
+test ('@regression DELETE API - delete a users',async ({apiHelper})=>{
 
 let response = await apiHelper.delete(`/public/v2/users/${userID}` , AUTH_HEADER)
 expect((response).status).toBe(204);

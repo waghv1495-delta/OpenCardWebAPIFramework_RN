@@ -26,7 +26,7 @@ test.beforeEach('generate the token', async ({ request }) => {
 )
 
 
-test('booking CRUD with token', async ({ request }) => {
+test('@regression booking CRUD with token', async ({ request }) => {
     let bookingData =
     {
         "firstname": "Jim",

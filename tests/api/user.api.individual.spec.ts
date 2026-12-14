@@ -23,7 +23,7 @@ async function createUser(apiHelper: any) {
 
 // Test 1: create a user test + verify : AAA
 // POST -----> userID -----> GET/userID -----> verify
-test('Create a user test', async ({ apiHelper }) => {
+test('@regression Create a user test', async ({ apiHelper }) => {
     // 1. Create User
     let userResponse = await createUser(apiHelper);
     // 2. get a User
@@ -35,7 +35,7 @@ test('Create a user test', async ({ apiHelper }) => {
 
 // Test 2: update a user test + verify : AAA
 // POST -----> userID -----> GET/userID -----> PUT/userID -----> GET/userID -----> verify
-test('update a user test', async ({ apiHelper }) => {
+test('@regression update a user test', async ({ apiHelper }) => {
     // 1. Create User
     let userResponse = await createUser(apiHelper);
     // 2. get a User
@@ -63,7 +63,7 @@ test('update a user test', async ({ apiHelper }) => {
 
 // Test 3: Delete a user test + verify : AAA
 // POST -----> userID -----> GET/userID -----> Delete/userID(204) -----> GET/userID(404) -----> verify
-test('Delete a user test', async ({ apiHelper }) => {
+test('@regression Delete a user test', async ({ apiHelper }) => {
     // 1. Create User
     let userResponse = await createUser(apiHelper);
     // 2. get a User

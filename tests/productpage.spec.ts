@@ -10,7 +10,7 @@ test.beforeEach(async ({ loginPage }) => {
 
 })
 
-test('verify product header', async ({ homePage, searchResultsPage, productInfoPage, page }) => {
+test('@smoke verify product header', async ({ homePage, searchResultsPage, productInfoPage, page }) => {
     await homePage.doSearch('macbook');
     await searchResultsPage.selectProduct('MacBook Pro');
     expect(await productInfoPage.getProductHeader()).toBe('MacBook Pro');
@@ -18,13 +18,13 @@ test('verify product header', async ({ homePage, searchResultsPage, productInfoP
 
 })
 
-test('verify prodcut image count', async ({ homePage, searchResultsPage, productInfoPage, page }) => {
+test('@regression verify prodcut image count', async ({ homePage, searchResultsPage, productInfoPage, page }) => {
     await homePage.doSearch('macbook');
     await searchResultsPage.selectProduct('MacBook Pro');
     expect(await productInfoPage.getProductImagesCount()).toBe(4);
     await page.pause();
 })
-test('verify prodcut imnformation/data', async ({ homePage, searchResultsPage, productInfoPage, page }) => {
+test('@regression verify prodcut imnformation/data', async ({ homePage, searchResultsPage, productInfoPage, page }) => {
     await homePage.doSearch('macbook');
     await searchResultsPage.selectProduct('MacBook Pro');
 
@@ -45,16 +45,16 @@ test('verify prodcut imnformation/data', async ({ homePage, searchResultsPage, p
 
 //common feature test
 
-test('App logo exists on Login Page',async({basePage})=>{
-expect(await basePage.isLogoVisible()).toBeTruthy();
+test('@smoke App logo exists on Login Page', async ({ basePage }) => {
+    expect(await basePage.isLogoVisible()).toBeTruthy();
 })
 
-test('Search Box exists on Login Page',async({basePage})=>{
-expect(await basePage.isSearchBoxVisible()).toBeTruthy();
+test('@smoke Search Box exists on Login Page', async ({ basePage }) => {
+    expect(await basePage.isSearchBoxVisible()).toBeTruthy();
 })
-test('Cart exists on Login Page',async({basePage})=>{
-expect(await basePage.isCartButtonVisible()).toBeTruthy();
+test('@smoke Cart exists on Login Page', async ({ basePage }) => {
+    expect(await basePage.isCartButtonVisible()).toBeTruthy();
 })
-test('Footers exists on Login Page',async({basePage})=>{
-expect(await basePage.getPageFootersCount()).toBe(16);
+test('@smoke Footers exists on Login Page', async ({ basePage }) => {
+    expect(await basePage.getPageFootersCount()).toBe(16);
 })

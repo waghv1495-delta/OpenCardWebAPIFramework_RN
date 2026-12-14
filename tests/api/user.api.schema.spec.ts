@@ -51,7 +51,7 @@ let ajv = new Ajv();
 let userArraySchema =   {"type": "array",
   "items": JSON.parse(fs.readFileSync('./src/schema/userschema.json','utf-8'))
 }
-test('get a users -  schema test ', async ({ apiHelper }) => {
+test('@smoke get a users -  schema test ', async ({ apiHelper }) => {
     let userData = {
         name: 'Dhruv Sharma',
         email: `dhruv_sharma_${Date.now()}@ravii.com`,
@@ -79,7 +79,7 @@ test('get a users -  schema test ', async ({ apiHelper }) => {
     expect(isSchemaValid).toBeTruthy();
 })
 
-test('get all users -  schema test ', async ({ apiHelper }) => {
+test('@smoke get all users -  schema test ', async ({ apiHelper }) => {
     // get all user:
 
     let getUsersResponse = await apiHelper.get(`/public/v2/users`, AUTH_HEADER);

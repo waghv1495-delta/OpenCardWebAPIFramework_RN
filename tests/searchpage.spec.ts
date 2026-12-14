@@ -14,7 +14,7 @@ test.beforeEach(async ({ loginPage }) => {
 // Data provider executiona and validation
 let productdata =CsvHelper.readCsv('src/testdata/product.csv');
 for( let row of productdata){
-test(`verify search results count -${row.searchkey} -${row.prodcutname}`, async ({ homePage, searchResultsPage }) => {
+test(`@regression verify search results count -${row.searchkey} -${row.prodcutname}`, async ({ homePage, searchResultsPage }) => {
     await homePage.doSearch(row.searchkey);
     let actResultCount = await searchResultsPage.getProductSearchResultsCount();
     console.log('search result count: ', actResultCount);
@@ -32,7 +32,7 @@ test(`verify search results count -${row.searchkey} -${row.prodcutname}`, async 
 // }) 
 
 for (let row of productdata){
-test (`verify user is able to land on the product page -${row.searchkey} -${row.prodcutname}`, async ({homePage,searchResultsPage,page})=>{
+test (`@smoke verify user is able to land on the product page -${row.searchkey} -${row.prodcutname}`, async ({homePage,searchResultsPage,page})=>{
 await homePage.doSearch(row.searchkey);
 await searchResultsPage.selectProduct(row.productname);
 expect(await page.title()).toBe(row.productname);
